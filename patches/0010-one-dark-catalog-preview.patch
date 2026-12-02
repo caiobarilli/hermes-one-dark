@@ -1,0 +1,171 @@
+diff --git a/apps/desktop/src/app/settings/appearance-settings.tsx b/apps/desktop/src/app/settings/appearance-settings.tsx
+index 42fb93cf5f..e49d1ab3f8 100644
+--- a/apps/desktop/src/app/settings/appearance-settings.tsx
++++ b/apps/desktop/src/app/settings/appearance-settings.tsx
+@@ -72,7 +72,7 @@ import { $zoomPercent, setZoomPercent } from '@/store/zoom'
+ import { getBaseColors, useTheme } from '@/themes/context'
+ import { installVscodeThemeFromMarketplace } from '@/themes/install'
+ import type { DesktopTheme } from '@/themes/types'
+-import { $marketplaceInstalls, isUserTheme, removeUserTheme } from '@/themes/user-themes'
++import { $marketplaceInstalls, isUserTheme, removeUserTheme, resolveTheme } from '@/themes/user-themes'
+ 
+ import { setHermesConfigCache, useHermesConfigRecord } from '../hooks/use-config-record'
+ 
+@@ -133,11 +133,42 @@ function ResumeLastSessionSetting() {
+   )
+ }
+ 
+-function ThemePreview({ name, mode }: { name: string; mode: 'light' | 'dark' }) {
++function ThemePreview({ theme, mode }: { theme: { name: string; label: string; description: string }; mode: 'light' | 'dark' }) {
+   // Preview in the *current* mode: the dark palette in Dark, and the light
+   // palette in Light — synthesizing one for dark-only themes — so every card
+   // tracks the Light/Dark toggle, exactly like the app itself does.
+-  const c = getBaseColors(name, mode)
++  const c = getBaseColors(theme.name, mode)
++  // Visual-only preview override (ADR: docs/adr/0001-…): themes carrying
++  // previewSyntax render a themed mini-editor + live tab underline instead
++  // of the generic mini-chat — same frame, same anatomy, no global change.
++  const full = resolveTheme(theme.name)
++  if (full?.previewSyntax) {
++    const syntax = full.previewSyntax
++    return (
++      <div
++        className="h-20 overflow-hidden rounded-xl border shadow-xs"
++        style={{ backgroundColor: c.background, borderColor: c.border }}
++      >
++        <div className="flex h-full">
++          <div
++            className="w-[26%] min-w-10 border-r p-2"
++            style={{ backgroundColor: full.previewSidebar, borderColor: c.sidebarBorder ?? c.border }}
++          >
++            <div className="h-1 w-3/4 rounded-[2px]" style={{ backgroundColor: c.mutedForeground }} />
++            <div className="mt-1.5 h-1 w-1/2 rounded-[2px]" style={{ backgroundColor: c.mutedForeground }} />
++          </div>
++          <div className="flex flex-1 flex-col gap-1.5 p-2">
++            <div className="h-2.5 w-[36%] rounded-t-[3px] border-x border-t" style={{ borderColor: c.border }}>
++              <div className="h-[2px] w-full rounded-b-[2px]" style={{ backgroundColor: full.previewAccentUnderline }} />
++            </div>
++            <div className="mt-1 h-1.5 w-[72%] rounded-[3px]" style={{ backgroundColor: syntax[0] }} />
++            <div className="h-1.5 w-[55%] rounded-[3px]" style={{ backgroundColor: syntax[1] }} />
++            <div className="h-1.5 w-[38%] rounded-[3px]" style={{ backgroundColor: syntax[2] }} />
++          </div>
++        </div>
++      </div>
++    )
++  }
+ 
+   return (
+     <div
+@@ -619,12 +650,12 @@ export function AppearanceSettings({ subpage }: AppearanceSettingsProps = {}) {
+                                 }}
+                                 type="button"
+                               >
+-                                <ThemePreview mode={resolvedMode} name={theme.name} />
++                                <ThemePreview mode={resolvedMode} theme={theme} />
+                                 <div className="mt-3 px-1">
+                                   <div className="truncate text-[length:var(--conversation-text-font-size)] font-medium">
+                                     {theme.label}
+                                   </div>
+-                                  <div className="mt-0.5 line-clamp-2 text-[length:var(--conversation-caption-font-size)] leading-(--conversation-caption-line-height) text-(--ui-text-tertiary)">
++                                  <div className="mt-0.5 line-clamp-1 text-[length:var(--conversation-caption-font-size)] leading-(--conversation-caption-line-height) text-(--ui-text-tertiary)">
+                                     {theme.description}
+                                   </div>
+                                 </div>
+diff --git a/apps/desktop/src/themes/one-dark.ts b/apps/desktop/src/themes/one-dark.ts
+index 8b46fc04e0..934528e67a 100644
+--- a/apps/desktop/src/themes/one-dark.ts
++++ b/apps/desktop/src/themes/one-dark.ts
+@@ -66,7 +66,19 @@ export function oneDarkTheme(theme: DesktopTheme): DesktopTheme {
+   const colors = { ...COLORS }
+   const terminal = { ...TERMINAL }
+ 
+-  return { ...theme, [ONE_DARK]: true, colors, darkColors: colors, terminal, darkTerminal: terminal } as OneDarkTheme
++  // Catalog mini-preview: the theme tells the appearance page how it actually
++  // looks in the app — syntax lines plus the live salmon tab underline.
++  return {
++    ...theme,
++    [ONE_DARK]: true,
++    colors,
++    darkColors: colors,
++    terminal,
++    darkTerminal: terminal,
++    previewSyntax: ['#61afef', '#98c379', '#5c6370'],
++    previewSidebar: '#21252b',
++    previewAccentUnderline: '#e06c75'
++  } as OneDarkTheme
+ }
+ 
+ /** Closed renderer policy, not an extensible or persisted CSS-variable bag. */
+diff --git a/apps/desktop/src/themes/skin.test.ts b/apps/desktop/src/themes/skin.test.ts
+index 76d909b15f..f3d02cd9d1 100644
+--- a/apps/desktop/src/themes/skin.test.ts
++++ b/apps/desktop/src/themes/skin.test.ts
+@@ -31,6 +31,24 @@ describe('skinToDesktopTheme', () => {
+     expect(theme.name).toBe('one-dark')
+   })
+ 
++  it('labels the One Dark Pro skin for the theme catalog', () => {
++    const theme = withColors('one-dark', { background: '#282c34' })!
++
++    expect(theme.label).toBe('One Dark Pro')
++    expect(theme.description).toBe('The classic Atom dark')
++    expect(theme.previewSyntax).toEqual(['#61afef', '#98c379', '#5c6370'])
++    expect(theme.previewSidebar).toBe('#21252b')
++    expect(theme.previewAccentUnderline).toBe('#e06c75')
++  })
++
++  it('keeps other skins on the generic catalog presentation', () => {
++    const theme = withColors('solarized', { background: '#002b36' })!
++
++    expect(theme.label).toBe('Solarized')
++    expect(theme.description).toBe('Hermes skin')
++    expect(theme.previewSyntax).toBeUndefined()
++  })
++
+   it('returns null without a name or colors', () => {
+     expect(skinToDesktopTheme({ name: 'x' })).toBeNull()
+     expect(skinToDesktopTheme({ name: '', colors: { background: '#101010' } })).toBeNull()
+diff --git a/apps/desktop/src/themes/skin.ts b/apps/desktop/src/themes/skin.ts
+index f96f3d96d6..8c99ab1612 100644
+--- a/apps/desktop/src/themes/skin.ts
++++ b/apps/desktop/src/themes/skin.ts
+@@ -41,6 +41,11 @@ const pick = (colors: SkinColors, keys: string[], backdrop: string): string | nu
+ 
+ const titleCase = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1)
+ 
++// Catalog presentation for the shipped One Dark Pro skin; upstream still labels
++// it "One-dark / Hermes skin", so only this skin gets the display strings.
++const ONE_DARK_LABEL = 'One Dark Pro'
++const ONE_DARK_DESCRIPTION = 'The classic Atom dark'
++
+ /**
+  * Convert a resolved skin into a `DesktopTheme`, or null when it carries no
+  * usable colors (so a broken/empty skin never registers junk).
+@@ -109,8 +114,8 @@ export function skinToDesktopTheme(skin: HermesSkin): DesktopTheme | null {
+ 
+   const theme: DesktopTheme = {
+     name,
+-    label: titleCase(name),
+-    description: 'Hermes skin',
++    label: name === 'one-dark' ? ONE_DARK_LABEL : titleCase(name),
++    description: name === 'one-dark' ? ONE_DARK_DESCRIPTION : 'Hermes skin',
+     // Single palette in both slots: a skin is one-mode, so the light/dark toggle
+     // shouldn't invert it. renderedModeFor still paints `.dark` from luminance.
+     colors: palette,
+diff --git a/apps/desktop/src/themes/types.ts b/apps/desktop/src/themes/types.ts
+index b212f59420..8fd6101273 100644
+--- a/apps/desktop/src/themes/types.ts
++++ b/apps/desktop/src/themes/types.ts
+@@ -112,6 +112,12 @@ export interface DesktopTheme {
+   customCSS?: string
+   /** On a saved accent retint (`<base>-accent-<hex>`): the theme it was retinted from. */
+   accentOf?: string
++  /** Optional catalog mini-preview override (visual layer only; see ADR
++   *  docs/adr/0001-one-dark-pro-visual-only-boundary.md). Themes without these
++   *  fields render the standard mini-chat preview unchanged. */
++  previewSyntax?: string[]
++  previewSidebar?: string
++  previewAccentUnderline?: string
+ }
+ 
+ // The minimal set of color keys a stored theme must carry to be usable. We keep
