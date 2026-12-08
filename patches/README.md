@@ -2,21 +2,25 @@
 
 ## Current integration (theme-only)
 
-- **`0012-one-dark-pr-160350-head-4eb7cf16b9.patch`** — the current One Dark Pro
+- **`0013-one-dark-pr-160350-head-908bd93b22.patch`** — the current One Dark Pro
   integration: the full, maintainer-approved diff of
   [NousResearch/hermes-agent#160350](https://github.com/NousResearch/hermes-agent/pull/160350)
-  (head `4eb7cf16b9`) against upstream `main` (`ada538d862`). The PR branch
-  contains current `main` (verified by ancestry), so the PR lists no conflicts;
-  the theme's renderer CSS ships as the theme's `customCSS` (the bundled
-  Portal skin's own pattern — no stylesheet file), the redesign surfaces
-  follow the One Dark Pro UI palette, the Atom accent is added to the
-  redesign's "Make it yours" swatches (`#da6973` swatch, AA-safe deep
-  interactive fill), and the Chats area reads by a 2px bottom slot
+  (head `908bd93b22`) against upstream `main` (`4da9081ca7`). The PR branch
+  contains current `main` (merged, no conflicts); the theme's renderer CSS
+  ships as the theme's `customCSS` (the bundled Portal skin's own pattern —
+  no stylesheet file), the redesign surfaces follow the One Dark Pro UI
+  palette, the Atom accent is added to the redesign's "Make it yours"
+  swatches (`#da6973` swatch, AA-safe deep interactive fill) and sits right
+  after red in the swatch order (splash colour radios follow), the
+  "Thinking" label rides the HyperX Sun letter wave over upstream's shimmer,
+  the Atom `theme_pick` colour is published to the shared metrics schema
+  and Python mirror, and the Chats area reads by a 2px bottom slot
   (transparent at rest, strong-neutral on hover, salmon on the selected
-  agent) with presence on dots. Verified to apply cleanly on a pristine
-  `ada538d862` checkout — theme + token suites green there (20 files /
-  198 tests), desktop token guard 0 findings.
-  This is the patch to use, on an upstream checkout of `ada538d862` or
+  agent) with presence on dots. Verified green on the PR branch: themes +
+  terminal + thread + settings + discovery suites, desktop typecheck (4
+  configs), oxlint 0 errors, code-health ratchet clean, desktop token guard
+  0 findings.
+  This is the patch to use, on an upstream checkout of `4da9081ca7` or
   newer.
 
 ## Superseded sync patches (reference only)
@@ -27,8 +31,10 @@
   (PR head `010431d5ae`). Absorbed into `0011`, then `0012`.
 - `0011-one-dark-pr-160350-approved.patch` — the approved state as of
   PR head `d57261d28b` against upstream `90f5ed2c42`. Absorbed into `0012`.
+- `0012-one-dark-pr-160350-head-4eb7cf16b9.patch` — the integration as of
+  PR head `4eb7cf16b9` against upstream `ada538d862`. Absorbed into `0013`.
 
-Do **not** apply `0009`/`0010`/`0011` together with `0012`.
+Do **not** apply `0009`/`0010`/`0011`/`0012` together with `0013`.
 
 ## Historical series `0001`–`0008` (reference only)
 
@@ -46,7 +52,7 @@ These reproduce the pre-split contribution from the #159253 era
 | `0007` | CSS zoom unscale in `PersistentTerminal` | **functional**, excluded |
 | `0008` | CSS zoom unscale in selection anchor + overlay floor | **functional**, excluded |
 
-Do **not** apply `0001`–`0008` together with `0012`. The functional fixes
+Do **not** apply `0001`–`0008` together with `0013`. The functional fixes
 (`0002`–`0004`, `0007`, `0008`) are intentionally outside the visual-only theme
 scope (see `.ai/adr/0003-visual-only-boundary.md` and the status note in
 `.ai/adr/0002-terminal-css-zoom.md`) and are reserved for a separate,
