@@ -2,18 +2,21 @@
 
 ## Current integration (theme-only)
 
-- **`0013-one-dark-pr-160350-head-908bd93b22.patch`** — the current One Dark Pro
+- **`0014-one-dark-pr-160350-head-8d70e75a14.patch`** — the current One Dark Pro
   integration: the full, maintainer-approved diff of
   [NousResearch/hermes-agent#160350](https://github.com/NousResearch/hermes-agent/pull/160350)
-  (head `908bd93b22`) against upstream `main` (`4da9081ca7`). The PR branch
+  (head `8d70e75a14`) against upstream `main` (`4da9081ca7`). The PR branch
   contains current `main` (merged, no conflicts); the theme's renderer CSS
   ships as the theme's `customCSS` (the bundled Portal skin's own pattern —
   no stylesheet file), the redesign surfaces follow the One Dark Pro UI
   palette, the Atom accent is added to the redesign's "Make it yours"
   swatches (`#da6973` swatch, AA-safe deep interactive fill) and sits right
-  after red in the swatch order (splash colour radios follow), the
+  after red in the swatch order (splash colour radios follow) as "salmon" —
+  the semantic rename of the shipped "atom" id, whose persisted picks read
+  as salmon and whose historical metric events keep `color_atom` while new
+  ones emit `color_salmon` — the
   "Thinking" label rides the HyperX Sun letter wave over upstream's shimmer,
-  the Atom `theme_pick` colour is published to the shared metrics schema
+  the theme's `theme_pick` colour is published to the shared metrics schema
   and Python mirror, and the Chats area reads by a 2px bottom slot
   (transparent at rest, strong-neutral on hover, salmon on the selected
   agent) with presence on dots. Verified green on the PR branch: themes +
@@ -33,8 +36,10 @@
   PR head `d57261d28b` against upstream `90f5ed2c42`. Absorbed into `0012`.
 - `0012-one-dark-pr-160350-head-4eb7cf16b9.patch` — the integration as of
   PR head `4eb7cf16b9` against upstream `ada538d862`. Absorbed into `0013`.
+- `0013-one-dark-pr-160350-head-908bd93b22.patch` — the integration as of
+  PR head `908bd93b22` (Atom swatch after red). Absorbed into `0014`.
 
-Do **not** apply `0009`/`0010`/`0011`/`0012` together with `0013`.
+Do **not** apply `0009`/`0010`/`0011`/`0012`/`0013` together with `0014`.
 
 ## Historical series `0001`–`0008` (reference only)
 
@@ -52,7 +57,7 @@ These reproduce the pre-split contribution from the #159253 era
 | `0007` | CSS zoom unscale in `PersistentTerminal` | **functional**, excluded |
 | `0008` | CSS zoom unscale in selection anchor + overlay floor | **functional**, excluded |
 
-Do **not** apply `0001`–`0008` together with `0013`. The functional fixes
+Do **not** apply `0001`–`0008` together with `0014`. The functional fixes
 (`0002`–`0004`, `0007`, `0008`) are intentionally outside the visual-only theme
 scope (see `.ai/adr/0003-visual-only-boundary.md` and the status note in
 `.ai/adr/0002-terminal-css-zoom.md`) and are reserved for a separate,

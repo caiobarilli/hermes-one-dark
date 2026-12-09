@@ -1,5 +1,5 @@
 diff --git a/apps/desktop/DESIGN.md b/apps/desktop/DESIGN.md
-index e7cc3f7671..252ce96edc 100644
+index e7cc3f7671..a2d799f600 100644
 --- a/apps/desktop/DESIGN.md
 +++ b/apps/desktop/DESIGN.md
 @@ -709,7 +709,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
@@ -7,7 +7,7 @@ index e7cc3f7671..252ce96edc 100644
  | `--portal-raw-blue` | `#0000f2` | ″ | Figma primary/blue: fills of primary actions, toggles, checked states, the active tab underline. |
  | `--portal-raw-blue-ink-dark` | `#8585ff` | ″ | The blue lightened to AA for thin marks (rings, links, counts) on navy. |
 -| `--portal-raw-violet` | `#6d28d9` | ″ | "Make it yours" (Onboarding 18695:18059): the seven other colours the brand gesture can wear, in the swatches' order. Each is a fill, the ink on it, the brand ink on light and the brand ink on navy. Deep fills (violet, pink, red, orange) take white ink and are their own light ink; bright ones (yellow, green, cyan: Figma's secondary colours as drawn) take the navy ink and a darkened light ink. Every set keeps the blue's contrast duties: 4.5:1 for the on-brand ink, the brand ink on every light and dark panel, and the text on a brand selection (portal-accent-contrast.test.ts). |
-+| `--portal-raw-violet` | `#6d28d9` | ″ | "Make it yours" (Onboarding 18695:18059): the eight other colours the brand gesture can wear, in the swatches' order. Each is a fill, the ink on it, the brand ink on light and the brand ink on navy. Deep fills (violet, pink, red, orange) take white ink and are their own light ink; bright ones (yellow, green, cyan: Figma's secondary colours as drawn) take the navy ink and a darkened light ink. Every set keeps the blue's contrast duties: 4.5:1 for the on-brand ink, the brand ink on every light and dark panel, and the text on a brand selection (portal-accent-contrast.test.ts). Atom (the editor's red, #da6973) sits mid-luminance: the swatch wears the original, while the interactive fill deepens (--portal-raw-atom-deep) so the white on-brand ink keeps AA, the light ink shares the deep value, and the dark ink lightens (#ff9aa1). |
++| `--portal-raw-violet` | `#6d28d9` | ″ | "Make it yours" (Onboarding 18695:18059): the eight other colours the brand gesture can wear, in the swatches' order. Each is a fill, the ink on it, the brand ink on light and the brand ink on navy. Deep fills (violet, pink, red, orange) take white ink and are their own light ink; bright ones (yellow, green, cyan: Figma's secondary colours as drawn) take the navy ink and a darkened light ink. Every set keeps the blue's contrast duties: 4.5:1 for the on-brand ink, the brand ink on every light and dark panel, and the text on a brand selection (portal-accent-contrast.test.ts). Salmon (shipped as "atom", the editor's red, #da6973) sits mid-luminance: the swatch wears the original, while the interactive fill deepens (--portal-raw-salmon-deep) so the white on-brand ink keeps AA, the light ink shares the deep value, and the dark ink lightens (#ff9aa1). |
  | `--portal-raw-violet-ink-dark` | `#b79cff` | ″ |  |
  | `--portal-raw-pink` | `#b0124f` | ″ |  |
  | `--portal-raw-pink-ink-dark` | `#ff80b0` | ″ |  |
@@ -15,9 +15,9 @@ index e7cc3f7671..252ce96edc 100644
  | `--portal-raw-green-ink-dark` | `#3fd68a` | ″ |  |
  | `--portal-raw-cyan` | `#00f2f2` | ″ |  |
  | `--portal-raw-cyan-ink-light` | `#00696b` | ″ |  |
-+| `--portal-raw-atom` | `#da6973` | ″ |  |
-+| `--portal-raw-atom-deep` | `#a63840` | ″ |  |
-+| `--portal-raw-atom-ink-dark` | `#ff9aa1` | ″ |  |
++| `--portal-raw-salmon` | `#da6973` | ″ |  |
++| `--portal-raw-salmon-deep` | `#a63840` | ″ |  |
++| `--portal-raw-salmon-ink-dark` | `#ff9aa1` | ″ |  |
  | `--portal-raw-navy` | `#0b0b24` | ″ | The ink on a bright fill: the dark canvas navy (--portal-raw-navy-channels). |
  | `--portal-raw-accent` | `var(--portal-raw-blue)` | ″ | The accent the brand gesture wears: the blue, or the person's pick (data-portal-accent, below). The navy family (veils, panels, the composer card) stays on the blue whatever the accent. |
  | `--portal-raw-accent-on` | `var(--portal-raw-white)` | ″ |  |
@@ -59,31 +59,31 @@ index a52adcb1b5..4b1e6e0d9d 100644
            // token rather than row opacity — dimming the whole row would take
            // the title and the status dot down with it.
 diff --git a/apps/desktop/src/app/discovery/discovery.css b/apps/desktop/src/app/discovery/discovery.css
-index d442b07e36..83cff0a094 100644
+index d442b07e36..8b7b9b482f 100644
 --- a/apps/desktop/src/app/discovery/discovery.css
 +++ b/apps/desktop/src/app/discovery/discovery.css
 @@ -686,6 +686,12 @@
    --discovery-swatch: var(--portal-raw-cyan);
  }
  
-+:root[data-shell='portal'] .discovery-theme-color[data-accent='atom'] {
++:root[data-shell='portal'] .discovery-theme-color[data-accent='salmon'] {
 +  /* The swatch wears the Atom red itself (#da6973); the interactive fill and
 +     inks stay on the deep treatment (raw.css), which the rim reads beside. */
-+  --discovery-swatch: var(--portal-raw-atom);
++  --discovery-swatch: var(--portal-raw-salmon);
 +}
 +
  :root[data-shell='portal'] .discovery-theme-swatch {
    inline-size: 2rem;
    block-size: 2rem;
 diff --git a/apps/desktop/src/app/discovery/first-time-copy.ts b/apps/desktop/src/app/discovery/first-time-copy.ts
-index 8d53221ebc..c3a084c65c 100644
+index 8d53221ebc..e9af057977 100644
 --- a/apps/desktop/src/app/discovery/first-time-copy.ts
 +++ b/apps/desktop/src/app/discovery/first-time-copy.ts
 @@ -172,10 +172,11 @@ const en: FirstTimeCopy = {
          violet: 'Violet',
          pink: 'Pink',
          red: 'Red',
-+        atom: 'Atom',
++        salmon: 'Salmon',
          orange: 'Orange',
          yellow: 'Yellow',
          green: 'Green',
@@ -96,7 +96,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: 'Violet',
          pink: 'Rose',
          red: 'Rouge',
-+        atom: 'Atom',
++        salmon: 'Saumon',
          orange: 'Orange',
          yellow: 'Jaune',
          green: 'Vert',
@@ -109,7 +109,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: 'Violett',
          pink: 'Pink',
          red: 'Rot',
-+        atom: 'Atom',
++        salmon: 'Lachs',
          orange: 'Orange',
          yellow: 'Gelb',
          green: 'Grün',
@@ -122,7 +122,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: 'Violeta',
          pink: 'Rosa',
          red: 'Rojo',
-+        atom: 'Atom',
++        salmon: 'Salmón',
          orange: 'Naranja',
          yellow: 'Amarillo',
          green: 'Verde',
@@ -135,7 +135,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: 'バイオレット',
          pink: 'ピンク',
          red: 'レッド',
-+        atom: 'Atom',
++        salmon: 'サーモン',
          orange: 'オレンジ',
          yellow: 'イエロー',
          green: 'グリーン',
@@ -148,7 +148,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: '紫色',
          pink: '粉色',
          red: '红色',
-+        atom: 'Atom',
++        salmon: '三文鱼',
          orange: '橙色',
          yellow: '黄色',
          green: '绿色',
@@ -161,7 +161,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: '紫色',
          pink: '粉紅色',
          red: '紅色',
-+        atom: 'Atom',
++        salmon: '鮭魚',
          orange: '橘色',
          yellow: '黃色',
          green: '綠色',
@@ -174,7 +174,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: 'Фиолетовый',
          pink: 'Розовый',
          red: 'Красный',
-+        atom: 'Atom',
++        salmon: 'Лосось',
          orange: 'Оранжевый',
          yellow: 'Жёлтый',
          green: 'Зелёный',
@@ -187,7 +187,7 @@ index 8d53221ebc..c3a084c65c 100644
          violet: 'بنفسجي',
          pink: 'وردي',
          red: 'أحمر',
-+        atom: 'Atom',
++        salmon: 'سلمون',
          orange: 'برتقالي',
          yellow: 'أصفر',
          green: 'أخضر',
@@ -197,7 +197,7 @@ index 8d53221ebc..c3a084c65c 100644
        artwork: {
          title: 'اجعله جميلًا',
 diff --git a/apps/desktop/src/app/redesign/tokens/raw.css b/apps/desktop/src/app/redesign/tokens/raw.css
-index 755b08a743..cf5aadcf64 100644
+index 755b08a743..9ef84663bf 100644
 --- a/apps/desktop/src/app/redesign/tokens/raw.css
 +++ b/apps/desktop/src/app/redesign/tokens/raw.css
 @@ -6,12 +6,16 @@
@@ -212,8 +212,8 @@ index 755b08a743..cf5aadcf64 100644
       light ink. Every set keeps the blue's contrast duties: 4.5:1 for the on-brand ink, the brand ink
 -     on every light and dark panel, and the text on a brand selection (portal-accent-contrast.test.ts). */
 +     on every light and dark panel, and the text on a brand selection (portal-accent-contrast.test.ts).
-+     Atom (the editor's red, #da6973) sits mid-luminance: the swatch wears the
-+     original, while the interactive fill deepens (--portal-raw-atom-deep) so
++     Salmon (shipped as "atom", the editor's red, #da6973) sits mid-luminance: the swatch wears the
++     original, while the interactive fill deepens (--portal-raw-salmon-deep) so
 +     the white on-brand ink keeps AA, the light ink shares the deep value, and
 +     the dark ink lightens (#ff9aa1). */
    --portal-raw-violet: #6d28d9;
@@ -223,9 +223,9 @@ index 755b08a743..cf5aadcf64 100644
    --portal-raw-green-ink-dark: #3fd68a;
    --portal-raw-cyan: #00f2f2;
    --portal-raw-cyan-ink-light: #00696b;
-+  --portal-raw-atom: #da6973;
-+  --portal-raw-atom-deep: #a63840;
-+  --portal-raw-atom-ink-dark: #ff9aa1;
++  --portal-raw-salmon: #da6973;
++  --portal-raw-salmon-deep: #a63840;
++  --portal-raw-salmon-ink-dark: #ff9aa1;
    /* The ink on a bright fill: the dark canvas navy (--portal-raw-navy-channels). */
    --portal-raw-navy: #0b0b24;
    /* The accent the brand gesture wears: the blue, or the person's pick (data-portal-accent, below). The
@@ -234,11 +234,11 @@ index 755b08a743..cf5aadcf64 100644
    --portal-raw-accent-ink-dark: var(--portal-raw-cyan);
  }
 +
-+:root[data-shell='portal'][data-portal-accent='atom'] {
-+  --portal-raw-accent: var(--portal-raw-atom-deep);
++:root[data-shell='portal'][data-portal-accent='salmon'] {
++  --portal-raw-accent: var(--portal-raw-salmon-deep);
 +  --portal-raw-accent-on: var(--portal-raw-white);
-+  --portal-raw-accent-ink-light: var(--portal-raw-atom-deep);
-+  --portal-raw-accent-ink-dark: var(--portal-raw-atom-ink-dark);
++  --portal-raw-accent-ink-light: var(--portal-raw-salmon-deep);
++  --portal-raw-accent-ink-dark: var(--portal-raw-salmon-ink-dark);
 +}
 diff --git a/apps/desktop/src/app/right-sidebar/terminal/chrome.tsx b/apps/desktop/src/app/right-sidebar/terminal/chrome.tsx
 index 4ffd8beb15..137f45abba 100644
@@ -309,7 +309,7 @@ index 5c513cad18..3ce551da08 100644
          >
            {/* The vertical rail marks its active tab with an edge bar; the redesign's
 diff --git a/apps/desktop/src/app/settings/appearance-settings.tsx b/apps/desktop/src/app/settings/appearance-settings.tsx
-index 1f4489d647..a02c688abd 100644
+index 1f4489d647..f62146e0ce 100644
 --- a/apps/desktop/src/app/settings/appearance-settings.tsx
 +++ b/apps/desktop/src/app/settings/appearance-settings.tsx
 @@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
@@ -387,10 +387,10 @@ index 1f4489d647..a02c688abd 100644
                            triggerHaptic('crisp')
                            setTheme(theme.name)
 +                          // One Dark Pro's look is part of the theme: picking it also picks the
-+                          // redesign's Atom swatch and drops the artwork ("No background"), so no
-+                          // second manual selection is needed.
++                          // redesign's salmon swatch and drops the artwork ("No background"), so
++                          // no second manual selection is needed.
 +                          if (theme.name === 'one-dark') {
-+                            pickPortalAccent('atom')
++                            pickPortalAccent('salmon')
 +                            setArtworkShown(false)
 +                          }
                          }}
@@ -511,47 +511,85 @@ index 99073d754e..b28c871901 100644
          selected && TAB_SELECTED,
          className
 diff --git a/apps/desktop/src/store/ia-metrics-contract.ts b/apps/desktop/src/store/ia-metrics-contract.ts
-index a673f30725..a312aee150 100644
+index a673f30725..60a4e9617e 100644
 --- a/apps/desktop/src/store/ia-metrics-contract.ts
 +++ b/apps/desktop/src/store/ia-metrics-contract.ts
-@@ -58,7 +58,8 @@ export const IA_ACTIONS = {
+@@ -58,7 +58,9 @@ export const IA_ACTIONS = {
    // in comes back to.
    sign_up: ['splash', 'tray', 'chat', 'sidebar', 'recovery'],
    // "Make it yours" and Settings › Appearance: an automatic / light / dark pick, a background
 -  // choice (the built-in default rotation, a picked artwork, or none), or one of the eight colours.
 +  // choice (the built-in default rotation, a picked artwork, or none), or one of the nine colours
-+  // (the eight built-ins plus the theme's Atom).
++  // (the eight built-ins, the theme's salmon — the colour "atom" shipped as —
++  // and the retired atom id, kept for the historical events).
    theme_pick: [
      'mode_auto',
      'mode_light',
-@@ -73,7 +74,8 @@ export const IA_ACTIONS = {
+@@ -73,7 +75,9 @@ export const IA_ACTIONS = {
      'color_pink',
      'color_red',
      'color_yellow',
 -    'color_cyan'
 +    'color_cyan',
-+    'color_atom'
++    'color_atom',
++    'color_salmon'
    ],
    // An explicit Simple / Advanced switch in the redesigned shell (Settings, the layout picker, the
    // ⌘K toggle or its keybinding).
+diff --git a/apps/desktop/src/store/portal-accent.test.ts b/apps/desktop/src/store/portal-accent.test.ts
+index 8f25e688c7..cdf4809087 100644
+--- a/apps/desktop/src/store/portal-accent.test.ts
++++ b/apps/desktop/src/store/portal-accent.test.ts
+@@ -96,4 +96,30 @@ describe('the redesign’s accent', () => {
+       expect(recorded()).toContain(`"ia.theme_pick.color_${accent}|click":1`)
+     }
+   })
++
++  it('migrates the retired atom pick: read as salmon, never saved back', async () => {
++    window.localStorage.setItem('hermes.desktop.portalAccent.v1', 'atom')
++
++    const { $portalAccent, installPortalAccentAttribute, PORTAL_ACCENT_KEY } = await load()
++    expect($portalAccent.get()).toBe('salmon')
++    const stop = installPortalAccentAttribute()
++    expect(document.documentElement.dataset.portalAccent).toBe('salmon')
++    stop()
++
++    // Re-saving under the retired name is impossible: the type has no atom, and the
++    // next real pick overwrites the stored string with its own code.
++    expect(PORTAL_ACCENTS.includes('atom' as never)).toBe(false)
++    $portalAccent.set('violet')
++    expect(window.localStorage.getItem(PORTAL_ACCENT_KEY)).toBe('violet')
++    $portalAccent.set('salmon')
++    expect(window.localStorage.getItem(PORTAL_ACCENT_KEY)).toBe('salmon')
++  })
++
++  it('emits the salmon pick under its new code, not the retired atom id', async () => {
++    await setMetricsGate(captureDesktopMetricsGate, 'on')
++
++    pickPortalAccent('salmon')
++    expect(recorded()).toContain('"ia.theme_pick.color_salmon|click":1')
++    expect(recorded()).not.toContain('color_atom')
++  })
+ })
 diff --git a/apps/desktop/src/store/portal-accent.ts b/apps/desktop/src/store/portal-accent.ts
-index d6335d3058..d12a7b29e7 100644
+index d6335d3058..4ecae26bb5 100644
 --- a/apps/desktop/src/store/portal-accent.ts
 +++ b/apps/desktop/src/store/portal-accent.ts
-@@ -15,8 +15,19 @@ import { persistentAtom } from '@/lib/persisted'
+@@ -15,8 +15,20 @@ import { persistentAtom } from '@/lib/persisted'
  
  import { recordIaAction } from './ia-metrics'
  
 -/** In the order the swatches show. Blue is the redesign's own brand. */
 -export const PORTAL_ACCENTS = ['blue', 'violet', 'pink', 'red', 'orange', 'yellow', 'green', 'cyan'] as const
-+/** In the order the swatches show. Blue is the redesign's own brand; Atom (salmon)
-+ *  sits right after red, the hue it reads as. */
++/** In the order the swatches show. Blue is the redesign's own brand; salmon
++ *  sits right after red, the hue it reads as. (It shipped named "atom" after
++ *  the One Dark editor; the rename is semantic, the tone is unchanged.) */
 +export const PORTAL_ACCENTS = [
 +  'blue',
 +  'violet',
 +  'pink',
 +  'red',
-+  'atom',
++  'salmon',
 +  'orange',
 +  'yellow',
 +  'green',
@@ -559,6 +597,20 @@ index d6335d3058..d12a7b29e7 100644
 +] as const
  
  export type PortalAccent = (typeof PORTAL_ACCENTS)[number]
+ 
+@@ -25,7 +37,12 @@ export const PORTAL_ACCENT_KEY = 'hermes.desktop.portalAccent.v1'
+ const isAccent = (value: string): value is PortalAccent => (PORTAL_ACCENTS as readonly string[]).includes(value)
+ 
+ export const $portalAccent = persistentAtom<PortalAccent>(PORTAL_ACCENT_KEY, 'blue', {
+-  decode: raw => (isAccent(raw) ? raw : 'blue'),
++  // "atom" is the shipped name being retired: read it as salmon and never save it back.
++  decode: raw => {
++    const accent = (raw === 'atom' ? 'salmon' : raw) as PortalAccent
++
++    return isAccent(accent) ? accent : 'blue'
++  },
+   encode: value => (value === 'blue' ? null : value)
+ })
  
 diff --git a/apps/desktop/src/themes/backend-sync.test.ts b/apps/desktop/src/themes/backend-sync.test.ts
 index 3d6ca816a1..954f11bfa7 100644
@@ -1868,35 +1920,39 @@ index 0000000000..191f9c5792
 +- Future visual improvements to One Dark Pro remain allowed and expected, as
 +  long as they respect this separation.
 diff --git a/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json b/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json
-index a5df17cb62..b35d27015e 100644
+index a5df17cb62..380f1a2dcc 100644
 --- a/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json
 +++ b/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json
-@@ -4530,6 +4530,7 @@
+@@ -4530,6 +4530,8 @@
                  "ia.theme_pick.art_custom",
                  "ia.theme_pick.art_default",
                  "ia.theme_pick.art_none",
 +                "ia.theme_pick.color_atom",
++                "ia.theme_pick.color_salmon",
                  "ia.theme_pick.color_blue",
                  "ia.theme_pick.color_cyan",
                  "ia.theme_pick.color_green",
-@@ -5300,6 +5301,7 @@
+@@ -5300,6 +5302,8 @@
                  "ia.theme_pick.art_custom",
                  "ia.theme_pick.art_default",
                  "ia.theme_pick.art_none",
 +                "ia.theme_pick.color_atom",
++                "ia.theme_pick.color_salmon",
                  "ia.theme_pick.color_blue",
                  "ia.theme_pick.color_cyan",
                  "ia.theme_pick.color_green",
 diff --git a/hermes_cli/observability/shared_metrics_desktop_contract.py b/hermes_cli/observability/shared_metrics_desktop_contract.py
-index af5f4cb16c..8b5cc97326 100644
+index af5f4cb16c..6c9bf51798 100644
 --- a/hermes_cli/observability/shared_metrics_desktop_contract.py
 +++ b/hermes_cli/observability/shared_metrics_desktop_contract.py
-@@ -48,7 +48,7 @@ DESKTOP_IA_ACTIONS = {
+@@ -47,8 +47,9 @@ DESKTOP_IA_ACTIONS = {
+     "starter_chip": ('morning_briefing', 'research_options', 'summarize_document', 'clean_inbox'),
      "starter_chips": ('hidden_auto', 'hidden_user', 'shown_again'),
      "sign_up": ('splash', 'tray', 'chat', 'sidebar', 'recovery'),
++    # color_atom is the retired name of color_salmon, kept for the historical events.
      "theme_pick": ('mode_auto', 'mode_light', 'mode_dark', 'art_default', 'art_custom', 'art_none',
 -                   'color_blue', 'color_violet', 'color_green', 'color_orange',
-+                   'color_atom', 'color_blue', 'color_violet', 'color_green', 'color_orange',
++                   'color_atom', 'color_salmon', 'color_blue', 'color_violet', 'color_green', 'color_orange',
                     'color_pink', 'color_red', 'color_yellow', 'color_cyan'),
      "interface_mode": ('simple', 'advanced'),
      "check_in": ('going_well', 'could_be_better', 'dismissed', 'reopened', 'try_video', 'try_weekly',
