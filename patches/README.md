@@ -2,10 +2,10 @@
 
 ## Current integration (theme-only)
 
-- **`0015-one-dark-pr-160350-head-c694f32c.patch`** — the current One Dark Pro
+- **`0016-one-dark-pr-160350-head-57b7a79a.patch`** — the current One Dark Pro
   integration: the full, maintainer-approved diff of
   [NousResearch/hermes-agent#160350](https://github.com/NousResearch/hermes-agent/pull/160350)
-  (head `c694f32c`) against upstream `main` (`1322ac277`). The PR branch
+  (head `57b7a79a`) against upstream `main` (`d7787f4f`). The PR branch
   contains current `main` (merged, no conflicts); the theme's renderer CSS
   ships as the theme's `customCSS` (the bundled Portal skin's own pattern —
   no stylesheet file), the redesign surfaces follow the One Dark Pro UI
@@ -23,7 +23,7 @@
   terminal + thread + settings + discovery suites, desktop typecheck (4
   configs), oxlint 0 errors, code-health ratchet clean, desktop token guard
   0 findings.
-  This is the patch to use, on an upstream checkout of `1322ac277` or
+  This is the patch to use, on an upstream checkout of `d7787f4f` or
   newer.
 
 ## Superseded sync patches (reference only)
@@ -40,8 +40,10 @@
   PR head `908bd93b22` (Atom swatch after red). Absorbed into `0014`.
 - `0014-one-dark-pr-160350-head-8d70e75a14.patch` — the integration as of
   PR head `8d70e75a14` (the Atom accent renamed to salmon). Absorbed into `0015`.
+- `0015-one-dark-pr-160350-head-c694f32c.patch` — the integration as of
+  PR head `c694f32c` (merge upstream `1322ac277`). Absorbed into `0016`.
 
-Do **not** apply `0009`/`0010`/`0011`/`0012`/`0013`/`0014` together with `0015`.
+Do **not** apply `0009`/`0010`/`0011`/`0012`/`0013`/`0014`/`0015` together with `0016`.
 
 ## Historical series `0001`–`0008` (reference only)
 
@@ -59,7 +61,7 @@ These reproduce the pre-split contribution from the #159253 era
 | `0007` | CSS zoom unscale in `PersistentTerminal` | **functional**, excluded |
 | `0008` | CSS zoom unscale in selection anchor + overlay floor | **functional**, excluded |
 
-Do **not** apply `0001`–`0008` together with `0015`. The functional fixes
+Do **not** apply `0001`–`0008` together with `0016`. The functional fixes
 (`0002`–`0004`, `0007`, `0008`) are intentionally outside the visual-only theme
 scope (see `.ai/adr/0003-visual-only-boundary.md` and the status note in
 `.ai/adr/0002-terminal-css-zoom.md`) and are reserved for a separate,
