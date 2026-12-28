@@ -8,7 +8,7 @@ This is a standalone, lean repository containing only the theme files, Git patch
 
 **Scope (ADR 0003):** the theme is exclusively a visual customization layer — palette, backgrounds, borders, contrast, text/selection colors, accent and visual states. Structure, layout, navigation, menus, terminal behavior and zoom handling belong to upstream Hermes and are out of scope here. Functional fixes (CSS `zoom` unscale, terminal output anchoring, scrollback/boot-gap handling) are intentionally **excluded** and tracked for a separate contribution.
 
-Current upstream integration: [NousResearch/hermes-agent#160350](https://github.com/NousResearch/hermes-agent/pull/160350) (head `4eb7cf16b9`, branch `theme/one-dark-restore`). The branch contains current upstream `main` (`ada538d862`, verified by ancestry after two follow-up sync merges), so the PR lists **no conflicts**; the maintainer visually validated and approved the result; upstream review is still pending, so the theme is **not** officially merged into Hermes Agent yet.
+Current upstream integration: [NousResearch/hermes-agent#160350](https://github.com/NousResearch/hermes-agent/pull/160350) (head `b1671c8b`, branch `theme/one-dark-restore`). The branch contains current upstream `main` (`d6e2cedb83a`), so the PR reports `MERGEABLE` with no conflicts; the maintainer visually validated and approved the result; upstream review is still pending, so the theme is **not** officially merged into Hermes Agent yet.
 
 ## What Is Included
 
@@ -26,19 +26,19 @@ Current upstream integration: [NousResearch/hermes-agent#160350](https://github.
     keep per-agent identity remapped to the One Dark palette; keyboard focus ring untouched;
     zero layout shift across states.
 - **Hermes Integration Patches (`patches/`):**
-  - `0012-one-dark-pr-160350-head-4eb7cf16b9.patch` — **the current, theme-only integration**
+  - `0017-one-dark-pr-160350-head-b1671c8b.patch` — **the current, theme-only integration**
     (the full maintainer-approved [#160350](https://github.com/NousResearch/hermes-agent/pull/160350)
-    diff, head `4eb7cf16b9`, against upstream `main` `ada538d862`; verified to apply cleanly on
-    a pristine `ada538d862` checkout — theme + token suites green there, 20 files / 198 tests,
-    token guard 0 findings). Wires the preset into `context.tsx`, `skin.ts`, `retint.ts`,
-    `persist-accent.ts`, `user-themes.ts`, `styles.css`, `pane-tab.tsx`, `search-field.tsx`,
+    diff, head `b1671c8b`, against upstream `main` `d6e2cedb83a`; verified on the PR branch —
+    typecheck pass, theme + portal-accent suites 21 files / 211 tests pass, build pass,
+    oxlint 0 errors). Wires the preset into `context.tsx`, `skin.ts`, `retint.ts`,
+    `persist-accent.ts`, `user-themes.ts`, `pane-tab.tsx`,
     sidebar, `message-parts.tsx`, `appearance-settings.tsx`, the redesign tokens/discovery CSS
-    and the "Make it yours" accent store (`portal-accent.ts`, Atom included).
+    and the "Make it yours" accent store (`portal-accent.ts`, salmon included).
   - `0001`–`0008` — **historical series** from the pre-split contribution (#159253 era). Kept for
     the record: `0002`–`0004` are terminal *functional* fixes and `0007`–`0008` are CSS `zoom`
     unscale fixes — all outside the visual-only theme scope (ADR 0003), not part of #160350, and
-    not needed to apply the theme. Do not apply them together with `0012`.
-  - `0009` / `0010` / `0011` — superseded sync patches, kept for the record (`0012` absorbs all).
+    not needed to apply the theme. Do not apply them together with `0017`.
+  - `0009`–`0016` — superseded sync patches (`0017` absorbs all; see [`patches/README.md`](patches/README.md)).
 - **Documentation & Skills:**
   - [`.ai/adr/`](.ai/adr/) — Architecture Decision Records (`0001-one-dark-pro-theme.md`,
     `0002-terminal-css-zoom.md`, `0003-visual-only-boundary.md`).
@@ -62,8 +62,8 @@ From your local `hermes-agent` checkout (on a dedicated branch, never `main`):
 cp -a /path/to/hermes-one-dark/apps/desktop/src/themes/one-dark* apps/desktop/src/themes/
 
 # 2. Verify and apply the final theme-only integration patch
-git apply --check /path/to/hermes-one-dark/patches/0012-one-dark-pr-160350-head-4eb7cf16b9.patch
-git apply /path/to/hermes-one-dark/patches/0012-one-dark-pr-160350-head-4eb7cf16b9.patch
+git apply --check /path/to/hermes-one-dark/patches/0017-one-dark-pr-160350-head-b1671c8b.patch
+git apply /path/to/hermes-one-dark/patches/0017-one-dark-pr-160350-head-b1671c8b.patch
 ```
 
 The `0001`–`0008` historical series is reference-only (see the scope note above).
