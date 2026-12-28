@@ -1,8 +1,8 @@
 diff --git a/apps/desktop/DESIGN.md b/apps/desktop/DESIGN.md
-index f2aa63ec19a..90d22abe22b 100644
+index 0c3129cae80..af7d8ac2e9d 100644
 --- a/apps/desktop/DESIGN.md
 +++ b/apps/desktop/DESIGN.md
-@@ -726,7 +726,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
+@@ -742,7 +742,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
  | `--portal-raw-blue-ink-dark` | `#8585ff` | ″ | The blue lightened to AA for thin marks (rings, links, counts) on navy. |
  | `--portal-raw-loading-subtitle-light` | `#565883` | ″ | The loading screen's subtitle (HADESK-464): a cool slate, one step off the ink ladder so the brand headline keeps the eye. The light mode's slate is ~6:1 on #f2f2f2. |
  | `--portal-raw-loading-subtitle-dark` | `#9ea0c7` | ″ | The dark mode's slate: ~7.9:1 on the navy (#07071a). |
@@ -11,7 +11,7 @@ index f2aa63ec19a..90d22abe22b 100644
  | `--portal-raw-violet-ink-dark` | `#b79cff` | ″ |  |
  | `--portal-raw-pink` | `#b0124f` | ″ |  |
  | `--portal-raw-pink-ink-dark` | `#ff80b0` | ″ |  |
-@@ -742,6 +742,9 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
+@@ -758,6 +758,9 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
  | `--portal-raw-green-ink-dark` | `#3fd68a` | ″ |  |
  | `--portal-raw-cyan` | `#00f2f2` | ″ |  |
  | `--portal-raw-cyan-ink-light` | `#00696b` | ″ |  |
@@ -22,10 +22,10 @@ index f2aa63ec19a..90d22abe22b 100644
  | `--portal-raw-accent` | `var(--portal-raw-blue)` | ″ | The accent the brand gesture wears: the blue, or the person's pick (data-portal-accent, below). The navy family (veils, panels, the composer card) stays on the blue whatever the accent. |
  | `--portal-raw-accent-on` | `var(--portal-raw-white)` | ″ |  |
 diff --git a/apps/desktop/src/app/chat/sidebar/index.tsx b/apps/desktop/src/app/chat/sidebar/index.tsx
-index 1c9a30158de..ad803815bab 100644
+index eb1943a7239..20509228259 100644
 --- a/apps/desktop/src/app/chat/sidebar/index.tsx
 +++ b/apps/desktop/src/app/chat/sidebar/index.tsx
-@@ -1500,9 +1500,9 @@ export function ChatSidebar({
+@@ -1502,9 +1502,9 @@ export function ChatSidebar({
                        // the row declares no window-drag region of its own (a
                        // `no-drag` in a scroller folds over the titlebar once
                        // scrolled; see the window-drag carve-out in styles.css).
@@ -59,10 +59,10 @@ index a52adcb1b5e..4b1e6e0d9d2 100644
            // token rather than row opacity — dimming the whole row would take
            // the title and the status dot down with it.
 diff --git a/apps/desktop/src/app/discovery/discovery.css b/apps/desktop/src/app/discovery/discovery.css
-index d442b07e369..8b7b9b482f1 100644
+index 747e5d0a958..b834f04ca7f 100644
 --- a/apps/desktop/src/app/discovery/discovery.css
 +++ b/apps/desktop/src/app/discovery/discovery.css
-@@ -686,6 +686,12 @@
+@@ -697,6 +697,12 @@
    --discovery-swatch: var(--portal-raw-cyan);
  }
  
@@ -76,10 +76,10 @@ index d442b07e369..8b7b9b482f1 100644
    inline-size: 2rem;
    block-size: 2rem;
 diff --git a/apps/desktop/src/app/discovery/first-time-copy.ts b/apps/desktop/src/app/discovery/first-time-copy.ts
-index 8d53221ebcb..e9af0579774 100644
+index 13dd4005134..840a911681e 100644
 --- a/apps/desktop/src/app/discovery/first-time-copy.ts
 +++ b/apps/desktop/src/app/discovery/first-time-copy.ts
-@@ -172,10 +172,11 @@ const en: FirstTimeCopy = {
+@@ -173,10 +173,11 @@ const en: FirstTimeCopy = {
          violet: 'Violet',
          pink: 'Pink',
          red: 'Red',
@@ -92,7 +92,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: 'Make it beautiful',
-@@ -335,10 +336,11 @@ const fr: FirstTimeCopy = {
+@@ -336,10 +337,11 @@ const fr: FirstTimeCopy = {
          violet: 'Violet',
          pink: 'Rose',
          red: 'Rouge',
@@ -105,7 +105,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: 'Rendez-le beau',
-@@ -498,10 +500,11 @@ const de: FirstTimeCopy = {
+@@ -499,10 +501,11 @@ const de: FirstTimeCopy = {
          violet: 'Violett',
          pink: 'Pink',
          red: 'Rot',
@@ -118,7 +118,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: 'Mach es schön',
-@@ -662,10 +665,11 @@ const es: FirstTimeCopy = {
+@@ -663,10 +666,11 @@ const es: FirstTimeCopy = {
          violet: 'Violeta',
          pink: 'Rosa',
          red: 'Rojo',
@@ -131,7 +131,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: 'Hazlo bonito',
-@@ -825,10 +829,11 @@ const ja: FirstTimeCopy = {
+@@ -826,10 +830,11 @@ const ja: FirstTimeCopy = {
          violet: 'バイオレット',
          pink: 'ピンク',
          red: 'レッド',
@@ -144,7 +144,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: '美しく彩る',
-@@ -988,10 +993,11 @@ const zh: FirstTimeCopy = {
+@@ -989,10 +994,11 @@ const zh: FirstTimeCopy = {
          violet: '紫色',
          pink: '粉色',
          red: '红色',
@@ -157,7 +157,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: '让它更美',
-@@ -1151,10 +1157,11 @@ const zhHant: FirstTimeCopy = {
+@@ -1152,10 +1158,11 @@ const zhHant: FirstTimeCopy = {
          violet: '紫色',
          pink: '粉紅色',
          red: '紅色',
@@ -170,7 +170,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: '讓它更美',
-@@ -1314,10 +1321,11 @@ const ru: FirstTimeCopy = {
+@@ -1315,10 +1322,11 @@ const ru: FirstTimeCopy = {
          violet: 'Фиолетовый',
          pink: 'Розовый',
          red: 'Красный',
@@ -183,7 +183,7 @@ index 8d53221ebcb..e9af0579774 100644
        },
        artwork: {
          title: 'Сделайте красиво',
-@@ -1477,10 +1485,11 @@ const ar: FirstTimeCopy = {
+@@ -1478,10 +1486,11 @@ const ar: FirstTimeCopy = {
          violet: 'بنفسجي',
          pink: 'وردي',
          red: 'أحمر',
@@ -197,7 +197,7 @@ index 8d53221ebcb..e9af0579774 100644
        artwork: {
          title: 'اجعله جميلًا',
 diff --git a/apps/desktop/src/app/redesign/tokens/raw.css b/apps/desktop/src/app/redesign/tokens/raw.css
-index 01625c0753a..538146e4969 100644
+index f51e6e36ad9..fbd9e6f1111 100644
 --- a/apps/desktop/src/app/redesign/tokens/raw.css
 +++ b/apps/desktop/src/app/redesign/tokens/raw.css
 @@ -11,12 +11,16 @@
@@ -229,17 +229,20 @@ index 01625c0753a..538146e4969 100644
    /* The ink on a bright fill: the dark canvas navy (--portal-raw-navy-channels). */
    --portal-raw-navy: #0b0b24;
    /* The accent the brand gesture wears: the blue, or the person's pick (data-portal-accent, below). The
-@@ -202,3 +209,10 @@
-   --portal-raw-accent-ink-light: var(--portal-raw-cyan-ink-light);
+@@ -222,6 +229,13 @@
    --portal-raw-accent-ink-dark: var(--portal-raw-cyan);
  }
-+
+ 
 +:root[data-shell='portal'][data-portal-accent='salmon'] {
 +  --portal-raw-accent: var(--portal-raw-salmon-deep);
 +  --portal-raw-accent-on: var(--portal-raw-white);
 +  --portal-raw-accent-ink-light: var(--portal-raw-salmon-deep);
 +  --portal-raw-accent-ink-dark: var(--portal-raw-salmon-ink-dark);
 +}
++
+ :root[data-shell='portal'][data-portal-accent='custom'] {
+   --portal-raw-accent: var(--portal-custom-fill);
+   --portal-raw-accent-on: var(--portal-custom-on);
 diff --git a/apps/desktop/src/app/right-sidebar/terminal/chrome.tsx b/apps/desktop/src/app/right-sidebar/terminal/chrome.tsx
 index 4ffd8beb151..137f45abbab 100644
 --- a/apps/desktop/src/app/right-sidebar/terminal/chrome.tsx
@@ -276,7 +279,7 @@ index 9baf88fe60a..3a675f001e4 100644
          {tipped(<ContextMenuTrigger asChild>{button}</ContextMenuTrigger>)}
          <ContextMenuContent>
 diff --git a/apps/desktop/src/app/right-sidebar/terminal/rail.tsx b/apps/desktop/src/app/right-sidebar/terminal/rail.tsx
-index 5c513cad18f..3ce551da08a 100644
+index 32ef8158816..a8db0b75077 100644
 --- a/apps/desktop/src/app/right-sidebar/terminal/rail.tsx
 +++ b/apps/desktop/src/app/right-sidebar/terminal/rail.tsx
 @@ -52,7 +52,7 @@ export function TerminalRail() {
@@ -309,26 +312,26 @@ index 5c513cad18f..3ce551da08a 100644
          >
            {/* The vertical rail marks its active tab with an edge bar; the redesign's
 diff --git a/apps/desktop/src/app/settings/appearance-settings.tsx b/apps/desktop/src/app/settings/appearance-settings.tsx
-index 1f4489d647d..f62146e0ce2 100644
+index cb5308248af..b408ef933a8 100644
 --- a/apps/desktop/src/app/settings/appearance-settings.tsx
 +++ b/apps/desktop/src/app/settings/appearance-settings.tsx
 @@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
- import { type ReactNode, useContext, useEffect, useMemo, useState } from 'react'
+ import { type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
  
  import { useDebounced } from '@/app/hooks/use-debounced'
 +import { setArtworkShown } from '@/app/redesign/artwork'
  import { LanguageSwitcher } from '@/components/language-switcher'
  import { Badge } from '@/components/ui/badge'
  import { SearchField } from '@/components/ui/search-field'
-@@ -29,6 +30,7 @@ import { $introSplash, setIntroSplash } from '@/store/intro-splash'
+@@ -32,6 +33,7 @@ import { $introSplash, setIntroSplash } from '@/store/intro-splash'
  import { $fileBrowserOpen, setFileBrowserOpen } from '@/store/layout'
  import { $showModelPricing, setShowModelPricing } from '@/store/model-pricing'
  import { notifyError } from '@/store/notifications'
 +import { pickPortalAccent } from '@/store/portal-accent'
  import { $portalDensity, PORTAL_DENSITIES, setPortalDensity } from '@/store/portal-density'
  import { $portalReadingWidth, PORTAL_READING_WIDTHS, setPortalReadingWidth } from '@/store/portal-reading-width'
- import { $activeGatewayProfile, $profiles, normalizeProfileKey } from '@/store/profile'
-@@ -74,7 +76,7 @@ import { $zoomPercent, setZoomPercent } from '@/store/zoom'
+ import { $profiles, normalizeProfileKey } from '@/store/profile'
+@@ -77,7 +79,7 @@ import { $zoomPercent, setZoomPercent } from '@/store/zoom'
  import { getBaseColors, useTheme } from '@/themes/context'
  import { installVscodeThemeFromMarketplace } from '@/themes/install'
  import type { DesktopTheme } from '@/themes/types'
@@ -337,7 +340,7 @@ index 1f4489d647d..f62146e0ce2 100644
  
  import { setHermesConfigCache, useHermesConfigRecord } from '../hooks/use-config-record'
  
-@@ -152,11 +154,42 @@ function ResumeLastSessionSetting() {
+@@ -156,11 +158,42 @@ function ResumeLastSessionSetting() {
    )
  }
  
@@ -382,7 +385,7 @@ index 1f4489d647d..f62146e0ce2 100644
  
    return (
      <div
-@@ -552,10 +585,17 @@ function AppearanceThemeSettings({
+@@ -573,10 +606,17 @@ function AppearanceThemeSettings({
                          onClick={() => {
                            triggerHaptic('crisp')
                            setTheme(theme.name)
@@ -401,7 +404,7 @@ index 1f4489d647d..f62146e0ce2 100644
                          <div className="mt-3 px-1">
                            {redesign ? (
                              <div className="flex items-center gap-2">
-@@ -571,7 +611,7 @@ function AppearanceThemeSettings({
+@@ -592,7 +632,7 @@ function AppearanceThemeSettings({
                                {theme.label}
                              </div>
                            )}
@@ -411,10 +414,10 @@ index 1f4489d647d..f62146e0ce2 100644
                            </div>
                          </div>
 diff --git a/apps/desktop/src/components/assistant-ui/thread/message-parts.tsx b/apps/desktop/src/components/assistant-ui/thread/message-parts.tsx
-index 4b8cb8b9e41..d343757848d 100644
+index 6f7c79a82e3..a46bca0be43 100644
 --- a/apps/desktop/src/components/assistant-ui/thread/message-parts.tsx
 +++ b/apps/desktop/src/components/assistant-ui/thread/message-parts.tsx
-@@ -7,7 +7,7 @@ import {
+@@ -8,7 +8,7 @@ import {
    useMessagePartText
  } from '@assistant-ui/react'
  import { useStore } from '@nanostores/react'
@@ -423,7 +426,7 @@ index 4b8cb8b9e41..d343757848d 100644
  
  import { useSessionView } from '@/app/chat/session-view'
  import { CatalogInstallTool } from '@/components/assistant-ui/catalog-install-tool'
-@@ -51,6 +51,26 @@ type TimelineToolCallProps = ToolCallMessagePartProps & { completedAt?: number;
+@@ -52,6 +52,26 @@ type TimelineToolCallProps = ToolCallMessagePartProps & { completedAt?: number;
  const settledWithoutResult = ({ completedAt, result }: TimelineToolCallProps): boolean =>
    result === undefined && completedAt !== undefined
  
@@ -450,7 +453,7 @@ index 4b8cb8b9e41..d343757848d 100644
  const ImageGenerateTool: FC<TimelineToolCallProps> = props => {
    const { args, completedAt, result, timestamp } = props
    const aspectRatio = typeof args?.aspect_ratio === 'string' ? args.aspect_ratio : undefined
-@@ -367,7 +387,9 @@ const ThinkingDisclosure: FC<{
+@@ -389,7 +409,9 @@ const ThinkingDisclosure: FC<{
            </span>
          }
        >
@@ -458,14 +461,14 @@ index 4b8cb8b9e41..d343757848d 100644
 +        <span aria-label={thoughtLabel} className={cn(SCAFFOLD_LABEL_CLASS, 'shrink-0', pending && 'shimmer od-sun')}>
 +          {pending ? sunLetters(thoughtLabel) : thoughtLabel}
 +        </span>
-         {snippet && !open && (
-           <span className={cn(SCAFFOLD_LABEL_CLASS, 'min-w-0 truncate')} data-slot="aui_thinking-snippet">
-             {snippet}
+         {snippet && !open && <ThinkingSnippet live={pending} snippet={snippet} />}
+       </ScaffoldRow>
+       {open && (
 diff --git a/apps/desktop/src/components/ui/pane-tab.tsx b/apps/desktop/src/components/ui/pane-tab.tsx
-index 99073d754e4..b28c8719011 100644
+index d990047758f..05bf3f5f6a1 100644
 --- a/apps/desktop/src/components/ui/pane-tab.tsx
 +++ b/apps/desktop/src/components/ui/pane-tab.tsx
-@@ -14,26 +14,27 @@ export const PANE_TAB_STRIP_LINE_RIGHT = 'shadow-[inset_-1px_0_0_var(--ui-stroke
+@@ -15,26 +15,27 @@ export const PANE_TAB_STRIP_LINE_RIGHT = 'shadow-[inset_-1px_0_0_var(--ui-stroke
  
  // Surface tokens become transparent under glass; the body owns the tint.
  // The close-button fade masks the label, so it needs no second surface fill.
@@ -501,7 +504,7 @@ index 99073d754e4..b28c8719011 100644
  
  // Inactive = gutter, defaulting to the shared chrome surface so a strip that
  // sets no vars still matches the sidebar/titlebar instead of falling through to
-@@ -107,7 +108,7 @@ export const PaneTab = React.forwardRef<HTMLDivElement, PaneTabProps>(function P
+@@ -110,7 +111,7 @@ export const PaneTab = React.forwardRef<HTMLDivElement, PaneTabProps>(function P
          !vertical && onClose && TAB_CLOSEABLE,
          edge,
          active
@@ -511,7 +514,7 @@ index 99073d754e4..b28c8719011 100644
          selected && TAB_SELECTED,
          className
 diff --git a/apps/desktop/src/store/ia-metrics-contract.ts b/apps/desktop/src/store/ia-metrics-contract.ts
-index ccfe1bcecf6..d4fcb221f75 100644
+index 6ce6bbf4b54..24e1dd41d74 100644
 --- a/apps/desktop/src/store/ia-metrics-contract.ts
 +++ b/apps/desktop/src/store/ia-metrics-contract.ts
 @@ -58,7 +58,9 @@ export const IA_ACTIONS = {
@@ -537,10 +540,10 @@ index ccfe1bcecf6..d4fcb221f75 100644
    // An explicit Simple / Advanced switch in the redesigned shell (Settings, the layout picker, the
    // ⌘K toggle or its keybinding).
 diff --git a/apps/desktop/src/store/portal-accent.test.ts b/apps/desktop/src/store/portal-accent.test.ts
-index 8f25e688c74..cdf48090876 100644
+index 97dec7f6fbf..15b7f13434f 100644
 --- a/apps/desktop/src/store/portal-accent.test.ts
 +++ b/apps/desktop/src/store/portal-accent.test.ts
-@@ -96,4 +96,30 @@ describe('the redesign’s accent', () => {
+@@ -130,4 +130,30 @@ describe('the redesign’s accent', () => {
        expect(recorded()).toContain(`"ia.theme_pick.color_${accent}|click":1`)
      }
    })
@@ -572,10 +575,10 @@ index 8f25e688c74..cdf48090876 100644
 +  })
  })
 diff --git a/apps/desktop/src/store/portal-accent.ts b/apps/desktop/src/store/portal-accent.ts
-index d6335d3058c..4ecae26bb51 100644
+index 41d777e172b..45aecf51495 100644
 --- a/apps/desktop/src/store/portal-accent.ts
 +++ b/apps/desktop/src/store/portal-accent.ts
-@@ -15,8 +15,20 @@ import { persistentAtom } from '@/lib/persisted'
+@@ -18,8 +18,20 @@ import { persistentAtom } from '@/lib/persisted'
  
  import { recordIaAction } from './ia-metrics'
  
@@ -596,10 +599,10 @@ index d6335d3058c..4ecae26bb51 100644
 +  'cyan'
 +] as const
  
- export type PortalAccent = (typeof PORTAL_ACCENTS)[number]
- 
-@@ -25,7 +37,12 @@ export const PORTAL_ACCENT_KEY = 'hermes.desktop.portalAccent.v1'
- const isAccent = (value: string): value is PortalAccent => (PORTAL_ACCENTS as readonly string[]).includes(value)
+ export type CustomAccent = `#${string}`
+ export type PortalAccent = (typeof PORTAL_ACCENTS)[number] | CustomAccent
+@@ -32,7 +44,12 @@ const isAccent = (value: string): value is PortalAccent =>
+   isCustomAccent(value) || (PORTAL_ACCENTS as readonly string[]).includes(value)
  
  export const $portalAccent = persistentAtom<PortalAccent>(PORTAL_ACCENT_KEY, 'blue', {
 -  decode: raw => (isAccent(raw) ? raw : 'blue'),
@@ -613,10 +616,10 @@ index d6335d3058c..4ecae26bb51 100644
  })
  
 diff --git a/apps/desktop/src/themes/backend-sync.test.ts b/apps/desktop/src/themes/backend-sync.test.ts
-index 016b385108b..6a7e7588ee8 100644
+index 6c5efe05151..f8330eead89 100644
 --- a/apps/desktop/src/themes/backend-sync.test.ts
 +++ b/apps/desktop/src/themes/backend-sync.test.ts
-@@ -161,6 +161,41 @@ describe('ingestBackendSkin', () => {
+@@ -127,6 +127,41 @@ describe('ingestBackendSkin', () => {
      expect(fresh.$backendThemes.get().neon?.name).toBe('neon')
    })
  
@@ -659,13 +662,26 @@ index 016b385108b..6a7e7588ee8 100644
      const mono = { name: 'mono', label: 'x', colors: { background: '#000', foreground: '#fff', primary: '#f0f' } }
      window.localStorage.setItem('hermes-desktop-backend-themes-v1', JSON.stringify({ mono, bad: { name: 'bad' } }))
 diff --git a/apps/desktop/src/themes/context.test.tsx b/apps/desktop/src/themes/context.test.tsx
-index e15b543509a..7886cd4ddea 100644
+index 3e0d86feb4f..4d53e7f6fce 100644
 --- a/apps/desktop/src/themes/context.test.tsx
 +++ b/apps/desktop/src/themes/context.test.tsx
-@@ -47,6 +47,49 @@ describe('ThemeProvider ← backend skin sync', () => {
-     expect(cssVar('--theme-background-seed')).toBe('#000000')
-   })
+@@ -35,6 +35,62 @@ describe('ThemeProvider ← backend skin sync', () => {
  
+   afterEach(cleanup)
+ 
++  it('applies an activated backend skin', () => {
++    render(
++      <ThemeProvider>
++        <div />
++      </ThemeProvider>
++    )
++
++    act(() => ingestBackendSkin(bloomberg('#ff9f0a'), { apply: true }))
++
++    expect(cssVar('--theme-foreground')).toBe('#ff9f0a')
++    expect(cssVar('--theme-background-seed')).toBe('#000000')
++  })
++
 +  it('publishes exact One Dark surfaces, muted text and boot colors, then restores the next theme', () => {
 +    let ctx: ReturnType<typeof useTheme>
 +    function Probe() {
@@ -713,10 +729,10 @@ index e15b543509a..7886cd4ddea 100644
      render(
        <ThemeProvider>
 diff --git a/apps/desktop/src/themes/context.tsx b/apps/desktop/src/themes/context.tsx
-index bfb0b68dfea..5f89b7ea3c4 100644
+index 89dbedf5c6e..90abea1a4c0 100644
 --- a/apps/desktop/src/themes/context.tsx
 +++ b/apps/desktop/src/themes/context.tsx
-@@ -33,6 +33,7 @@ import {
+@@ -44,6 +44,7 @@ import {
  import { writeBootPalette } from './boot-palette'
  import { $chatFontFamily, chosenChatFontFamily, resolveChatFontFamily } from './chat-font'
  import { harmonize, normalizeHex, readableInk } from './color'
@@ -724,7 +740,7 @@ index bfb0b68dfea..5f89b7ea3c4 100644
  import {
    BUILTIN_THEME_LIST,
    DEFAULT_TYPOGRAPHY,
-@@ -252,7 +253,7 @@ export function accentedTheme(theme: DesktopTheme, accent: string): DesktopTheme
+@@ -267,7 +268,7 @@ export function accentedTheme(theme: DesktopTheme, accent: string): DesktopTheme
    const base = accentBase(theme)
    const hex = normalizeHex(accent)
  
@@ -733,17 +749,17 @@ index bfb0b68dfea..5f89b7ea3c4 100644
      return base
    }
  
-@@ -345,6 +346,8 @@ function applyTypographyKnobs(root: HTMLElement, typo: Partial<DesktopThemeTypog
+@@ -360,6 +361,8 @@ function applyTypographyKnobs(root: HTMLElement, typo: Partial<DesktopThemeTypog
    }
  }
  
 +let previousPaletteProperties: string[] = []
 +
- /** A live Light/Dark switch swaps every colour token at once; a control whose `color` eases (hover
-  *  returns, chrome buttons) would spend its transition passing through the new background, so its
-  *  label reads blank for a frame. Transitions stand down until the new mode has painted. */
-@@ -357,6 +360,16 @@ function holdTransitionsThroughModeSwitch(root: HTMLElement, rendered: 'dark' |
-   requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.themeSwitching))
+ // A palette swap can start a colour transition on every control, even between
+ // two dark skins. Only the latest switch may release the hold after its paint.
+ let switchFrame: number | undefined
+@@ -380,6 +383,16 @@ function holdTransitionsThroughSwitch(root: HTMLElement, skin: string, mode: 'da
+   })
  }
  
 +// The attribute-style switches (exact palette marker, custom-skin marker) share
@@ -759,7 +775,7 @@ index bfb0b68dfea..5f89b7ea3c4 100644
  function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily = $chatFontFamily.get()) {
    if (typeof document === 'undefined') {
      return
-@@ -375,17 +388,22 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily
+@@ -398,17 +411,22 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily
    // portal-artwork.css) and is absent for the default Portal skin, so its dark and light modes stay
    // exactly as drawn. An accent-retinted copy of Portal is still Portal (it only moves the accent).
    const customSkin = (theme.accentOf ?? skinName) !== PORTAL_SKIN_NAME
@@ -773,7 +789,7 @@ index bfb0b68dfea..5f89b7ea3c4 100644
 +
 +  setDatasetFlag(root, 'hermesPalette', exactPalette, 'one-dark')
  
-   holdTransitionsThroughModeSwitch(root, rendered)
+   holdTransitionsThroughSwitch(root, skinName, rendered)
    root.style.setProperty('color-scheme', rendered)
    root.dataset.hermesTheme = skinName
    root.dataset.hermesMode = rendered
@@ -787,7 +803,7 @@ index bfb0b68dfea..5f89b7ea3c4 100644
  
    root.classList.toggle('dark', isDark)
  
-@@ -449,10 +467,18 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily
+@@ -466,10 +484,18 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily
      root.style.setProperty(k, v)
    }
  
@@ -807,7 +823,7 @@ index bfb0b68dfea..5f89b7ea3c4 100644
  
    window.hermesDesktop?.setTitleBarTheme?.({
      background: chromeBg,
-@@ -486,12 +512,15 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily
+@@ -503,12 +529,15 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily
      INJECTED_FONT_URLS.add(typo.fontUrl)
    }
  
@@ -1490,18 +1506,18 @@ index 92becdd30dd..e882f61bdbc 100644
 -export const ownAccent = (): string => accentBase(committedTheme()).colors.primary
 +export const ownAccent = (): string => themeAccent(accentBase(committedTheme()))
 diff --git a/apps/desktop/src/themes/retint.test.ts b/apps/desktop/src/themes/retint.test.ts
-index a8b52702eba..1a12a16a7db 100644
+index 044d11dc80c..ae2dc5462d9 100644
 --- a/apps/desktop/src/themes/retint.test.ts
 +++ b/apps/desktop/src/themes/retint.test.ts
 @@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
  import { hexToOklch, withHue } from './color'
- import { githubTheme, nousTheme } from './presets'
+ import { nousTheme } from './presets'
  import { retintTheme } from './retint'
 +import { skinToDesktopTheme } from './skin'
  import type { DesktopThemeColors } from './types'
  
  const HUES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]
-@@ -40,6 +41,21 @@ describe('the shipped nous accents', () => {
+@@ -33,6 +34,21 @@ describe('the shipped nous accents', () => {
  })
  
  describe('retintTheme', () => {
@@ -1572,7 +1588,7 @@ index ff7edb4ec5c..9568758af14 100644
    return lch ? Math.round(lch.h) : 0
  }
 diff --git a/apps/desktop/src/themes/skin.test.ts b/apps/desktop/src/themes/skin.test.ts
-index 353a690ad4f..f3d02cd9d13 100644
+index f536028c24e..3923a712da5 100644
 --- a/apps/desktop/src/themes/skin.test.ts
 +++ b/apps/desktop/src/themes/skin.test.ts
 @@ -6,6 +6,49 @@ import { skinToDesktopTheme } from './skin'
@@ -1924,10 +1940,10 @@ index 00000000000..191f9c57920
 +- Future visual improvements to One Dark Pro remain allowed and expected, as
 +  long as they respect this separation.
 diff --git a/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json b/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json
-index 81baaf4c5a0..2328329cea3 100644
+index 17006b2ae52..877d8835bff 100644
 --- a/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json
 +++ b/hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json
-@@ -4536,6 +4536,8 @@
+@@ -4686,6 +4686,8 @@
                  "ia.theme_pick.art_custom",
                  "ia.theme_pick.art_default",
                  "ia.theme_pick.art_none",
@@ -1936,7 +1952,7 @@ index 81baaf4c5a0..2328329cea3 100644
                  "ia.theme_pick.color_blue",
                  "ia.theme_pick.color_cyan",
                  "ia.theme_pick.color_green",
-@@ -5309,6 +5311,8 @@
+@@ -5531,6 +5533,8 @@
                  "ia.theme_pick.art_custom",
                  "ia.theme_pick.art_default",
                  "ia.theme_pick.art_none",
@@ -1946,7 +1962,7 @@ index 81baaf4c5a0..2328329cea3 100644
                  "ia.theme_pick.color_cyan",
                  "ia.theme_pick.color_green",
 diff --git a/hermes_cli/observability/shared_metrics_desktop_contract.py b/hermes_cli/observability/shared_metrics_desktop_contract.py
-index 20e48952fed..0627b790341 100644
+index e098d265fb6..46f2fae145e 100644
 --- a/hermes_cli/observability/shared_metrics_desktop_contract.py
 +++ b/hermes_cli/observability/shared_metrics_desktop_contract.py
 @@ -47,8 +47,9 @@ DESKTOP_IA_ACTIONS = {

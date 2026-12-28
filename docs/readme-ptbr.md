@@ -8,7 +8,7 @@ Este é um repositório independente e enxuto contendo apenas os arquivos do tem
 
 **Escopo (ADR 0003):** o tema é exclusivamente camada de personalização visual — paleta, backgrounds, bordas, contraste, cores de texto/seleção, accent e estados visuais. Estrutura, layout, navegação, menus, comportamento do terminal e zoom pertencem ao upstream Hermes e estão FORA do escopo aqui. Correções funcionais (desescalamento de CSS `zoom`, ancoragem de saída do terminal, preservação de scrollback/boot-gap) estão intencionalmente **excluídas** e ficam para uma contribuição separada.
 
-Integração upstream atual: [NousResearch/hermes-agent#160350](https://github.com/NousResearch/hermes-agent/pull/160350) (head `4eb7cf16b9`, branch `theme/one-dark-restore`). A branch contém a `main` upstream atual (`ada538d862`, verificado por ancestralidade após dois merges de sincronização), então a PR não lista conflitos; o maintainer validou visualmente e aprovou o resultado; a revisão upstream segue pendente, então o tema **não** está oficialmente incorporado ao Hermes Agent ainda.
+Integração upstream atual: [NousResearch/hermes-agent#160350](https://github.com/NousResearch/hermes-agent/pull/160350) (head `b1671c8b`, branch `theme/one-dark-restore`). A branch contém a `main` upstream atual (`d6e2cedb83a`), então a PR reporta `MERGEABLE` sem conflitos; o maintainer validou visualmente e aprovou o resultado; a revisão upstream segue pendente, então o tema **não** está oficialmente incorporado ao Hermes Agent ainda.
 
 ## O que está incluído
 
@@ -26,21 +26,21 @@ Integração upstream atual: [NousResearch/hermes-agent#160350](https://github.c
     offline); os orbes mantêm a identidade por agente remapeada à paleta One Dark; foco por
     teclado intocado; zero deslocamento de layout entre estados.
 - **Patches de Integração no Hermes (`patches/`):**
-  - `0012-one-dark-pr-160350-head-4eb7cf16b9.patch` — **a integração atual, somente tema**
+  - `0017-one-dark-pr-160350-head-b1671c8b.patch` — **a integração atual, somente tema**
     (o diff completo, aprovado pelo maintainer, da
-    [#160350](https://github.com/NousResearch/hermes-agent/pull/160350), head `4eb7cf16b9`,
-    contra a `main` upstream `ada538d862`; verificado aplicando limpa num checkout `ada538d862`
-    intocado — suítes de tema e tokens verdes lá, 20 arquivos / 198 testes, guard de tokens
-    com 0 findings). Conecta o preset em
-    `context.tsx`, `skin.ts`, `retint.ts`, `persist-accent.ts`, `user-themes.ts`, `styles.css`,
-    `pane-tab.tsx`, `search-field.tsx`, sidebar, `message-parts.tsx`, `appearance-settings.tsx`,
+    [#160350](https://github.com/NousResearch/hermes-agent/pull/160350), head `b1671c8b`,
+    contra a `main` upstream `d6e2cedb83a`; verificado na branch do PR — typecheck pass,
+    suítes de tema e portal-accent 21 arquivos / 211 testes pass, build pass, oxlint 0 erros).
+    Conecta o preset em
+    `context.tsx`, `skin.ts`, `retint.ts`, `persist-accent.ts`, `user-themes.ts`,
+    `pane-tab.tsx`, sidebar, `message-parts.tsx`, `appearance-settings.tsx`,
     os tokens/CSS do redesign e a store de accents do "Make it yours"
-    (`portal-accent.ts`, Atom incluído).
+    (`portal-accent.ts`, salmon incluído).
   - `0001`–`0008` — **série histórica** da contribuição pré-divisão (era #159253). Mantida como
     registro: `0002`–`0004` são correções *funcionais* do terminal e `0007`–`0008` são de CSS
     `zoom` — todas fora do escopo visual do tema (ADR 0003), fora da #160350 e desnecessárias
-    para aplicar o tema. Não aplique junto com a `0012`.
-  - `0009` / `0010` / `0011` — patches de sync superados, mantidos como registro (`0012` absorve todos).
+    para aplicar o tema. Não aplique junto com a `0017`.
+  - `0009`–`0016` — patches de sync superados (`0017` absorve todos; ver [`patches/README.md`](../patches/README.md)).
 - **Documentação e Skills:**
   - [`.ai/adr/`](../.ai/adr/) — Architecture Decision Records (`0001-one-dark-pro-theme.md`,
     `0002-terminal-css-zoom.md`, `0003-visual-only-boundary.md`).
@@ -57,8 +57,8 @@ A partir do seu checkout local do `hermes-agent` (em uma branch dedicada, nunca 
 cp -a /caminho/para/hermes-one-dark/apps/desktop/src/themes/one-dark* apps/desktop/src/themes/
 
 # 2. Valide e aplique o patch final de integração (somente tema)
-git apply --check /caminho/para/hermes-one-dark/patches/0012-one-dark-pr-160350-head-4eb7cf16b9.patch
-git apply /caminho/para/hermes-one-dark/patches/0012-one-dark-pr-160350-head-4eb7cf16b9.patch
+git apply --check /caminho/para/hermes-one-dark/patches/0017-one-dark-pr-160350-head-b1671c8b.patch
+git apply /caminho/para/hermes-one-dark/patches/0017-one-dark-pr-160350-head-b1671c8b.patch
 ```
 
 A série histórica `0001`–`0008` é apenas de referência (veja a nota de escopo acima).
